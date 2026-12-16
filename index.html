@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>선생님을 위한 GitHub 가입 안내</title>
-<meta name="claude:search" content="선생님을 위한 깃허브(GitHub) 가입 안내 웹페이지입니다. 깃허브가 무엇이고 왜 가입하는지 설명한 뒤, 구글 계정으로 가입하는 7단계를 실제 화면 캡처와 함께 따라 할 수 있게 안내합니다. 단계마다 완료 체크를 할 수 있고, 자주 묻는 질문을 정리했습니다. 교원연수용 따라하기 가이드입니다.">
+<meta name="claude:search" content="선생님을 위한 깃허브(GitHub) 가입 안내 웹페이지입니다. 깃허브 사이트를 새 창으로 여는 바로가기 버튼이 있습니다. 깃허브가 무엇이고 왜 가입하는지 설명한 뒤, 구글 계정으로 가입하는 7단계를 실제 화면 캡처와 함께 따라 할 수 있게 안내합니다. 단계마다 완료 체크를 할 수 있고, 자주 묻는 질문을 정리했습니다. 교원연수용 따라하기 가이드입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
@@ -37,6 +37,10 @@ a{color:var(--green)}
 .logos small{color:#9198a1;font-size:14px;line-height:1.4}
 .cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#238636;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;min-height:44px}
 .cta:hover{background:#2ea043}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ctas .cta{margin-top:0}
+.cta.ghost{background:transparent;border:1px solid #8c959f;color:#fff}.cta.ghost:hover{background:#21262d}
+.golink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 14px;border-radius:8px;background:#1f2328;color:#fff;text-decoration:none;font-weight:700}
+.golink:hover{background:#32383f}
 .shot-hero{border-radius:12px;overflow:hidden;border:1px solid #30363d;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .hero figcaption{font-size:13.5px;color:#9198a1;margin-top:10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:#9198a1}
@@ -54,7 +58,7 @@ nav.toc a:hover{background:var(--soft)}
       <div class="logos"><img class="seal" src="img/school.png" alt="문태고등학교 로고"><img class="logo" src="img/logo.jpg" alt="GitHub 로고"></div>
       <h1>선생님을 위한<br>GitHub 가입 안내</h1>
       <p>깃허브가 무엇인지 알아보고, 구글 계정으로 5분 만에 가입해 봅니다. 화면을 그대로 따라오세요.</p>
-      <a class="cta" href="#steps">바로 가입 따라하기 →</a>
+      <div class="ctas"><a class="cta" href="#steps">바로 가입 따라하기 →</a><a class="cta ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">깃허브 사이트 가기 ↗</a></div>
       <div class="meta"><span>소요 시간 <b>약 5분</b></span><span>비용 <b>무료</b></span><span>필요한 것 <b>구글 계정</b></span></div>
     </div>
     <figure style="margin:0">
@@ -233,6 +237,7 @@ nav.toc a:hover{background:var(--soft)}
       <div><b>다음 단계 2</b><span>파일 올리기 · 커밋 이해하기</span></div>
       <div><b>다음 단계 3</b><span>GitHub Pages · Vercel로 배포</span></div>
     </div>
+    <div class="ctas" style="margin-top:26px"><a class="cta" href="https://github.com" target="_blank" rel="noopener noreferrer">깃허브 사이트 가기 ↗</a></div>
     <div class="sign"><img class="seal" src="img/school.png" alt="문태고등학교 로고"><span>문태고등학교</span></div>
   </div>
 </section>
@@ -255,7 +260,7 @@ const S=[
  {t:"github.com 접속 후 ‘Sign in’ 클릭",img:"step2",short:"Sign in\n클릭",
   ld:"주소창에 github.com 을 입력하고 Enter!",
   b:["오른쪽 위 ① Sign in(로그인) 버튼을 클릭하세요.","처음이어도 괜찮아요. 구글 로그인 과정에서 자동으로 가입 화면으로 이어집니다.","옆의 ‘Sign up’을 눌러도 같은 결과예요."],
-  w:"영어가 부담되면 주소창의 번역 아이콘으로 한국어로 볼 수 있어요."},
+  w:"영어가 부담되면 주소창의 번역 아이콘으로 한국어로 볼 수 있어요.",go:true},
  {t:"‘Continue with Google’ 클릭",img:"step3",short:"Continue\nwith Google",
   ld:"아이디·비밀번호 칸은 비워 두세요.",
   b:["가운데 ‘or’ 아래의 Continue with Google을 클릭하세요.","구글 계정으로 깃허브를 이용하겠다는 뜻이에요.","별도의 깃허브 비밀번호를 외울 필요가 없어요."],
@@ -285,7 +290,7 @@ flow.innerHTML=S.map((s,i)=>`<a href="#step-${i+1}" id="f${i}"><b>${i+1}</b>${s.
 list.innerHTML=S.map((s,i)=>`<article class="step" id="step-${i+1}">
  <figure><button type="button" data-z="img/${s.img}.jpg" aria-label="${i+1}단계 화면 크게 보기"><img src="img/${s.img}.jpg" alt="${i+1}단계: ${s.t}" loading="lazy"></button><figcaption>그림을 누르면 크게 보여요</figcaption></figure>
  <div><div class="shead"><div class="num">${i+1}</div><h3>${s.t}</h3></div>
- <p class="ld">${s.ld}</p><ol>${s.b.map(x=>`<li>${x}</li>`).join("")}</ol>
+ <p class="ld">${s.ld}</p>${s.go?'<a class="golink" href="https://github.com" target="_blank" rel="noopener noreferrer">깃허브 사이트 새 창으로 열기 ↗</a>':''}<ol>${s.b.map(x=>`<li>${x}</li>`).join("")}</ol>
  <div class="warn"><b>주의</b> · ${s.w}</div>
  <button class="done-btn" id="d${i}" type="button" aria-pressed="false">이 단계 완료</button></div></article>`).join("");
 function paint(){
